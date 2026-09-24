@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { collection, query, where, orderBy, onSnapshot, limit } from 'firebase/firestore'
 import { db } from '../services/firebase'
+import { getFechaLocal } from '../utils/dateUtils'
 
 /**
  * Hook para obtener asistencias del día en tiempo real
@@ -12,7 +13,7 @@ export function useAsistenciasHoy() {
 
   useEffect(() => {
     setLoading(true)
-    const hoy = new Date().toISOString().split('T')[0]
+    const hoy = getFechaLocal()
 
     const q = query(
       collection(db, 'asistencias'),
@@ -102,10 +103,8 @@ export function useAsistenciasMes() {
   useEffect(() => {
     setLoading(true)
     const ahora = new Date()
-    const primerDia = new Date(ahora.getFullYear(), ahora.getMonth(), 1)
-      .toISOString().split('T')[0]
-    const ultimoDia = new Date(ahora.getFullYear(), ahora.getMonth() + 1, 0)
-      .toISOString().split('T')[0]
+    const primerDia = getFechaLocal(new Date(ahora.getFullYear(), ahora.getMonth(), 1))
+    const ultimoDia = getFechaLocal(new Date(ahora.getFullYear(), ahora.getMonth() + 1, 0))
 
     const q = query(
       collection(db, 'asistencias'),

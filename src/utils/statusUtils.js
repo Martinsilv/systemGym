@@ -34,7 +34,7 @@ export function calcularEstado(fechaVencimiento) {
   // differenceInDays: positivo si vencimiento es futuro, negativo si ya pasó
   const diasRestantes = differenceInDays(vencimiento, hoy)
 
-  if (diasRestantes < 0) {
+  if (diasRestantes <= 0) {
     return {
       status: 'vencido',
       label: `Vencida hace ${Math.abs(diasRestantes)} día${Math.abs(diasRestantes) !== 1 ? 's' : ''}`,
