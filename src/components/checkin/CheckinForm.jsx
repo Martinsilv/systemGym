@@ -33,8 +33,18 @@ export default function CheckinForm({ onCheckinSuccess }) {
       const estado = calcularEstado(alumno.fechaVencimiento);
       const dias = estado.diasRestantes;
 
-      if (estado.status === "vencido") {
+      if (estado.status === "vencido" && dias === 0) {
+        toast.error(`❌ ${alumno.nombre}, tu cuota vence hoy`, {
+          duration: 10000,
+          style: {
+            fontSize: "18px",
+            padding: "18px 22px",
+            maxWidth: "500px",
+          },
+        });
+      } else if (estado.status === "vencido") {
         toast.error(`❌ ${alumno.nombre}, tu cuota mensual está vencida`, {
+          duration: 10000,
           style: {
             fontSize: "18px",
             padding: "18px 22px",
@@ -44,12 +54,11 @@ export default function CheckinForm({ onCheckinSuccess }) {
       } else if (estado.status === "por-vencer") {
         toast(
           `⚠️ Bienvenido ${alumno.nombre}, tu cuota ${
-            dias === 0
-              ? "vence hoy"
-              : `vence en ${dias} ${dias === 1 ? "día" : "días"}`
+            dias === 1 ? "vence mañana" : `vence en ${dias} días`
           }`,
 
           {
+            duration: 10000,
             style: {
               fontSize: "18px",
               padding: "18px 22px",
@@ -59,9 +68,9 @@ export default function CheckinForm({ onCheckinSuccess }) {
         );
       } else {
         toast.success(` Bienvenido ${alumno.nombre}!`, {
+          duration: 10000,
           style: {
-            fontSize: "20px",
-
+            fontSize: "18px",
             padding: "18px 22px",
             maxWidth: "500px",
           },
@@ -123,7 +132,7 @@ export default function CheckinForm({ onCheckinSuccess }) {
           shadow-lg hover:shadow-xl disabled:shadow-none
         "
       >
-        {loading ? "Verificando..." : "✓ Registrar entrada"}
+        {loading ? "Verificando...No se Retire" : "✓ Registrar entrada"}
       </button>
     </form>
   );

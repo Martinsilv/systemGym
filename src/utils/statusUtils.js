@@ -34,7 +34,7 @@ export function calcularEstado(fechaVencimiento) {
   // differenceInDays: positivo si vencimiento es futuro, negativo si ya pasó
   const diasRestantes = differenceInDays(vencimiento, hoy)
 
-  if (diasRestantes <= 0) {
+  if (diasRestantes < 0) {
     return {
       status: 'vencido',
       label: `Vencida hace ${Math.abs(diasRestantes)} día${Math.abs(diasRestantes) !== 1 ? 's' : ''}`,
@@ -42,12 +42,21 @@ export function calcularEstado(fechaVencimiento) {
     }
   }
 
+  // Día del vencimiento: sigue en rojo (vencido) pero con mensaje propio
+  if (diasRestantes === 0) {
+    return {
+      status: 'vencido',
+      label: 'Cuota vencida',
+      diasRestantes,
+    }
+  }
+
   if (diasRestantes <= DIAS_ADVERTENCIA) {
     return {
       status: 'por-vencer',
-      label: diasRestantes === 0 
-        ? 'Vence hoy' 
-        : `Vence en ${diasRestantes} día${diasRestantes !== 1 ? 's' : ''}`,
+      label: diasRestantes === 1
+        ? 'Vence mañana'
+        : `Vence en ${diasRestantes} días`,
       diasRestantes,
     }
   }

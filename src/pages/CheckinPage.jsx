@@ -72,9 +72,9 @@ export default function CheckinPage() {
               <div className="inline-block p-3 bg-blue-500/20 rounded-xl mb-4">
                 <User className="text-blue-400" size={32} />
               </div>
-              <h1 className="text-3xl font-bold text-white">Check-in</h1>
-              <p className="text-gray-400 mt-2 text-sm">
-                Ingresá tu DNI para registrar tu asistencia
+              <h1 className="text-3xl font-bold text-white">Bienvenido</h1>
+              <p className="text-gray-300 mt-2 text-2xl">
+                Ingresá tu DNI y espere por favor para registrar tu asistencia
               </p>
             </div>
 
@@ -131,7 +131,7 @@ export default function CheckinPage() {
                     </div>
 
                     <div className="flex-1">
-                      <h3 className="text-white font-semibold text-base">
+                      <h3 className="text-white font-semibold text-lg">
                         {ultimoCheckin.alumno.nombre}{" "}
                         {ultimoCheckin.alumno.apellido}
                       </h3>
@@ -162,7 +162,7 @@ export default function CheckinPage() {
 
                     <span
                       className={`
-                text-xs font-bold px-2.5 py-1.5 rounded-md
+                text-sm font-bold px-2.5 py-1.5 rounded-md
                 ${
                   ultimoCheckin.estado.status === "activo"
                     ? "bg-green-500/25 text-green-300"
@@ -180,20 +180,25 @@ export default function CheckinPage() {
                     </span>
                   </div>
 
-                  {ultimoCheckin.estado.status === "por-vencer" && (
+                  {(ultimoCheckin.estado.status === "por-vencer" ||
+                    ultimoCheckin.estado.diasRestantes === 0) && (
                     <div className="flex justify-between items-center">
                       <label className="text-gray-500 text-xs uppercase tracking-wide">
                         Aviso
                       </label>
 
-                      <span className="text-yellow-300 text-sm font-medium">
+                      <span
+                        className={`text-2xl font-semibold ${
+                          ultimoCheckin.estado.diasRestantes === 0
+                            ? "text-red-500"
+                            : "text-yellow-300"
+                        }`}
+                      >
                         {ultimoCheckin.estado.diasRestantes === 0
-                          ? "⚠️ Vence hoy"
-                          : `Faltan ${ultimoCheckin.estado.diasRestantes} ${
-                              ultimoCheckin.estado.diasRestantes === 1
-                                ? "día"
-                                : "días"
-                            } para vencer`}
+                          ? "⚠️ Cuota vencida"
+                          : ultimoCheckin.estado.diasRestantes === 1
+                            ? "⚠️ Mañana vence"
+                            : `Faltan ${ultimoCheckin.estado.diasRestantes} días para vencer`}
                       </span>
                     </div>
                   )}
